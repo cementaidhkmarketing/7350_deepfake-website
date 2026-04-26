@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEEPCORE | Technology Timeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;700;800&family=JetBrains+Mono:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .timeline-hero {
+            text-align: center;
+            padding: 80px 5% 40px;
+            border-bottom: 1px solid var(--border-dim);
+            margin-bottom: 60px;
+        }
+        .timeline-hero .badge {
+            font-family: 'Special Elite';
+            color: var(--red-alert);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .timeline-hero h1 {
+            font-family: 'Oswald';
+            font-size: 4.5rem;
+            letter-spacing: -2px;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+        .timeline-hero h1 span {
+            color: var(--red-alert);
+        }
+        
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 5%;
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                var(--red-alert) 5%, 
+                var(--red-alert) 95%, 
+                transparent 100%);
+            opacity: 0.6;
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .timeline-item.left {
+            flex-direction: row;
+        }
+        .timeline-item.left .timeline-content {
+            width: 45%;
+            margin-right: auto;
+        }
+        .timeline-item.left .timeline-spacer {
+            width: 10%;
+        }
+        
+        .timeline-item.right {
+            flex-direction: row-reverse;
+        }
+        .timeline-item.right .timeline-content {
+            width: 45%;
+            margin-left: auto;
+        }
+        .timeline-item.right .timeline-spacer {
+            width: 10%;
+        }
+        
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--red-alert);
+            border-radius: 50%;
+            border: 2px solid #000;
+            box-shadow: 0 0 0 2px var(--red-alert);
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            background: #0a0a0a;
+            border: 1px solid var(--border-dim);
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .timeline-content:hover {
+            border-color: rgba(225, 29, 72, 0.4);
+            transform: translateY(-3px);
+        }
+        .timeline-content h3 {
+            font-family: 'Oswald';
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            color: #fff;
+        }
+        .timeline-content .year {
+            font-family: 'Special Elite';
+            color: var(--red-alert);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            border-bottom: 1px solid var(--red-alert);
+            padding-bottom: 4px;
+        }
+        .timeline-content .subhead {
+            color: var(--neon-blue);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .timeline-content p {
+            color: #bbb;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-media {
+            margin: 15px 0;
+            text-align: center;
+        }
+        .timeline-media img {
+            max-width: 100%;
+            border: 1px solid #333;
+        }
+        .timeline-media iframe {
+            max-width: 100%;
+            border: 1px solid #333;
+        }
+        .media-caption {
+            font-size: 0.6rem;
+            color: #555;
+            margin-top: 6px;
+        }
+        
+        .tech-detail-section {
+            max-width: 1200px;
+            margin: 80px auto 40px;
+            padding: 0 5%;
+        }
+        .section-title {
+            font-family: 'Oswald';
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: var(--red-alert);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 800px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .detail-card {
+            background: #0a0a0a;
+            border: 1px solid var(--border-dim);
+            padding: 30px;
+        }
+        .detail-card h3 {
+            font-family: 'Oswald';
+            font-size: 1.3rem;
+            margin-top: 0;
+            color: #fff;
+        }
+        .detail-card h4 {
+            color: var(--neon-blue);
+            font-size: 0.8rem;
+            margin: 20px 0 10px;
+        }
+        
+        @media (max-width: 800px) {
+            .timeline-container::before {
+                left: 20px;
+            }
+            .timeline-item.left,
+            .timeline-item.right {
+                flex-direction: column;
+                margin-left: 40px;
+            }
+            .timeline-item.left .timeline-content,
+            .timeline-item.right .timeline-content {
+                width: 100%;
+            }
+            .timeline-item.left .timeline-spacer,
+            .timeline-item.right .timeline-spacer {
+                display: none;
+            }
+            .timeline-node {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+        }
+        
+        .ref-box-custom {
+            background: #0a0a0a;
+            border-left: 3px solid var(--red-alert);
+            padding: 20px 30px;
+            margin: 40px 0;
+        }
+        .ref-box-custom p {
+            margin: 5px 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        .nav-button {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        
+        footer {
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">DEEPFAKE_<span>DOC</span></a>
+    <ul>
+        <li><a href="index.html">Intelligence</a></li>
+        <li><a href="tech.html" class="active">Technology</a></li>
+        <li><a href="detection.html">Detection</a></li>
+        <li><a href="ethics.html">Ethics</a></li>
+    </ul>
+</nav>
+
+<main class="page active">
+    
+    <div class="timeline-hero">
+        <div class="badge">TECH_CHRONOLOGY // EYES ONLY</div>
+        <h1>TECH_<span>TIMELINE</span></h1>
+        <div style="color: #555; letter-spacing: 3px;">[ THE EVOLUTION OF DEEPFAKE TECHNOLOGY ]</div>
+    </div>
+
+    <div class="timeline-container">
+        
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="year">2014 – 2016</div>
+                <h3>The Early Years</h3>
+                <div class="subhead">Birth of GANs</div>
+                <p>In 2014, Ian Goodfellow published the first scientific paper on GANs. That was the birth of deepfake technology. Then, researchers combined GANs with convolutional neural networks (CNNs) to improve quality. They used two GANs together to add features like sunglasses or jewellery. However, the results were still easy to spot as fake.</p>
+                <div class="timeline-media">
+                    <img src="https://pbs.twimg.com/media/Dw6ZIOlX4AMKL9J.jpg" alt="GANs early timeline">
+                    <div class="media-caption">Figure 1: Early GANs development (2014-2018)</div>
+                </div>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <div class="year">2017</div>
+                <h3>The Breakthrough</h3>
+                <div class="subhead">NVIDIA's Progressive GAN</div>
+                <p>Earlier GANs often produced blurry images because the detector found it harder to judge low resolution pictures. NVIDIA researchers solved this problem. Their solution was to train the network step by step – starting with low resolution and gradually increasing it. This created much more realistic faces. Around the same time, a Reddit user named "deepfakes" shared the first fake porn images. The term "deepfake" went viral.</p>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="year">2018 – 2021</div>
+                <h3>Rapid Development & Growing Control</h3>
+                <div class="subhead">Style Transfer + Mainstream Awareness</div>
+                <p>In 2018, NVIDIA added style transfer, allowing users to control specific features like hair colour or a smile. Deepfakes moved to YouTube. People began "resurrecting" dead actors and making fake videos of politicians. In 2019, Samsung showed a GAN that could fake a person's face using only a few photos. Governments started to pay attention — China made AI fakes a crime, and Germany warned about risks to democracy.</p>
+                <p>In 2020, Facebook, YouTube, Twitter and TikTok banned deepfakes, except for satire or parody. Disney introduced a million pixel deepfake tool. A viral TikTok channel showed a very realistic fake Tom Cruise. The Wombo app let anyone animate a face to sing a song.</p>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <div class="year">2022 – 2023</div>
+                <h3>The Rise of Diffusion Models</h3>
+                <div class="subhead">DALL·E 2 + Stable Diffusion + Midjourney</div>
+                <p>2022 was a turning point. OpenAI released DALL·E 2, and later that summer Stable Diffusion went open-source. Anyone with a decent computer could generate high-quality images. Diffusion models began to outperform GANs. In 2023, Midjourney V5 produced photos that professionals could hardly tell from real ones. Runway's Gen2 turned text into short videos. Deepfake abuse exploded — around 500,000 deepfake videos were detected globally. Celebrities like Taylor Swift became victims. White House reporters started asking about the issue.</p>
+                <div class="timeline-media">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/eGPSveu6BnI" title="Sora 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="media-caption">Video 1: Sora 2 — The rise of multimodal AI generation</div>
+                </div>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="year">2024 – 2025</div>
+                <h3>The Flood Years</h3>
+                <div class="subhead">Sora + EU AI Act + TAKE IT DOWN Act</div>
+                <p>In February 2024, OpenAI released Sora. It could generate one minute long high definition videos with smooth motion and realistic physics — a "GPT moment" for video deepfakes. A fake robocall imitating President Biden's voice tried to stop people from voting. Deepfake moved from visual tricks to multimodal deception. The EU passed its AI Act, placing deepfakes under high risk regulation.</p>
+                <p>2025 saw deepfakes go completely mainstream. OpenAI launched Sora 2 with synchronized dialogue and sound effects. The number of deepfake videos grew from 500,000 in 2023 to nearly 8 million by the end of 2025. Fraud cases jumped by over 300%. The US passed the TAKE IT DOWN Act, the first federal law against nonconsensual deepfake porn. 47 states had their own laws. Detection technology improved, but could not keep up with generation.</p>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <div class="year">2026 +</div>
+                <h3>The Present Era</h3>
+                <div class="subhead">90% AI-Generated Content?</div>
+                <p>Today, deepfakes are everywhere. Runway's AI can keep a character's face and voice consistent throughout a video. Politicians use AI to make campaign images and attack ads. Some experts estimate that by the end of 2026, 90% of online content could be AI-generated. The line between real and fake is fading fast. As Ian Goodfellow once said: <strong style="color: var(--neon-blue);">"AI may be blinding our generation to the truth."</strong> We are now living that warning.</p>
+            </div>
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node" style="top: 30px;"></div>
+        </div>
+        
+    </div>
+
+    <div class="tech-detail-section">
+        <div class="section-title">CORE TECHNOLOGIES</div>
+        
+        <div class="detail-grid">
+            
+            <div class="detail-card">
+                <h3>CNN</h3>
+                <div class="timeline-media">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/QzY57FaENXg" title="CNN explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="media-caption">Video 2: Understanding Convolutional Neural Networks</div>
+                </div>
+                <p>Convolutional Neural Networks process images by scanning small patches, detecting edges, shapes, and textures. By stacking layers, CNNs learn complex features for face recognition and object detection.</p>
+                <h4>Why Deepfake Uses It</h4>
+                <p>CNNs handle face detection, landmark localization (68 key points), and frame-by-frame alignment. Translation invariance allows detection regardless of position — perfect for video frames.</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3>Transformer</h3>
+                <p>Transformers model relationships between all inputs simultaneously using an <strong>attention mechanism</strong>. Originally for language, they now excel at images and videos.</p>
+                <h4>Why Deepfake Uses It</h4>
+                <p>Video deepfakes need temporal consistency — smooth face movement from frame to frame. Transformers process all frames at once, computing attention to maintain consistency. Modern systems like FaceFormer use Transformers to prevent flickering.</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3>Autoencoders & VAEs</h3>
+                <p><strong>Autoencoders</strong> compress data then rebuild it. Encoder → latent vector → decoder. VAEs add a probabilistic twist — outputting mean and variance to create a smooth latent space for controlled generation.</p>
+                <h4>Why Deepfake Uses It</h4>
+                <p>VAEs allow blending faces, adjusting smiles, or changing head angles. They don't just copy — they imagine. Perfect for face-swapping applications.</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3>GANs</h3>
+                <div class="timeline-media">
+                    <img src="https://www.presidio.com/wp-content/uploads/2024/05/1_gPaBNqy4YPpiQx_liRJ9Mw.webp" alt="GANs architecture diagram">
+                    <div class="media-caption">Figure: GAN architecture — Generator (G) vs Discriminator (D) adversarial training</div>
+                </div>
+                <p><strong>Generator</strong> creates fakes. <strong>Discriminator</strong> identifies fakes. They compete in zero-sum game until Nash equilibrium — fakes indistinguishable from real.</p>
+                <h4>Why Deepfake Uses It</h4>
+                <p>The adversarial process produces increasingly realistic outputs. Critical for high-quality face synthesis and expression transfer.</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3>Diffusion Models</h3>
+                <p><strong>Forward process:</strong> Gradually adds Gaussian noise to real images until data is obscured.<br>
+                <strong>Reverse denoising:</strong> Uses Denoising UNet to learn how to remove noise step by step.</p>
+                <h4>Why Deepfake Uses It</h4>
+                <p>Diffusion models create temporally coherent sequences — generating frames from scratch that match target identity and movements. Superior visual authenticity, finer details, and better stability than GANs.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="tech-detail-section">
+        <div class="ref-box-custom">
+            <p>Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., ... & Bengio, Y. (2014). Generative adversarial nets. <em>NIPS</em>.</p>
+            <p>Mirsky, Y., & Lee, W. (2021). The creation and detection of deepfakes: A survey. <em>ACM Computing Surveys</em>, 54(1), 1–41.</p>
+            <p>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. <em>NeurIPS</em>.</p>
+            <p>Rombach, R., Blattmann, A., Lorenz, D., Esser, P., & Ommer, B. (2022). High-resolution image synthesis with latent diffusion models. <em>CVPR</em>.</p>
+        </div>
+        
+        <!-- Navigation Button to Detection Page -->
+        <div class="nav-button">
+            <a href="detection.html"><button class="btn">ENTER FORENSIC LAB →</button></a>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    &copy; 2026 DEEPFAKE ARCHIVE. TRUTH IS A PRIVILEGE.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEEPCORE | Ethics Directive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;700;800&family=JetBrains+Mono:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ethics-hero {
+            text-align: center;
+            padding: 80px 5% 50px;
+            border-bottom: 1px solid var(--border-dim);
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .ethics-hero::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--red-alert);
+        }
+        .ethics-hero .badge {
+            font-family: 'Special Elite';
+            color: var(--red-alert);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .ethics-hero h1 {
+            font-family: 'Oswald';
+            font-size: 4.5rem;
+            letter-spacing: -2px;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+        .ethics-hero h1 span {
+            color: var(--red-alert);
+        }
+        .ethics-hero .lede {
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto 60px;
+            padding: 0 5%;
+        }
+        @media (max-width: 900px) {
+            .magazine-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        .full-width-intro {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 5%;
+        }
+        .intro-card {
+            background: #0a0a0a;
+            border: 1px solid var(--border-dim);
+            padding: 35px;
+        }
+        
+        .feature-card {
+            background: #0a0a0a;
+            border: 1px solid var(--border-dim);
+            margin-bottom: 30px;
+            break-inside: avoid;
+        }
+        .feature-card .card-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .feature-card .card-tag {
+            font-family: 'Special Elite';
+            color: var(--neon-blue);
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+        }
+        .feature-card .card-icon {
+            font-family: 'JetBrains Mono';
+            color: #444;
+            font-size: 0.6rem;
+        }
+        .feature-card .card-body {
+            padding: 20px;
+        }
+        .feature-card .card-body h3 {
+            font-family: 'Oswald';
+            font-size: 1.3rem;
+            margin: 0 0 15px 0;
+            color: #fff;
+        }
+        .feature-card .card-body h4 {
+            color: var(--red-alert);
+            font-size: 0.8rem;
+            margin: 20px 0 10px;
+        }
+        
+        .pull-quote {
+            background: #080808;
+            border-left: 3px solid var(--red-alert);
+            padding: 25px;
+            margin: 25px 0;
+            font-family: 'Special Elite';
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #ccc;
+        }
+        .pull-quote .author {
+            margin-top: 12px;
+            font-size: 0.65rem;
+            color: #555;
+            font-family: 'JetBrains Mono';
+        }
+        
+        .case-box {
+            background: rgba(225, 29, 72, 0.05);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+            padding: 18px;
+            margin: 20px 0;
+        }
+        .case-box .case-title {
+            color: var(--red-alert);
+            font-size: 0.7rem;
+            font-family: 'Special Elite';
+            margin-bottom: 10px;
+        }
+        
+        .metrics-panel {
+            background: #080808;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .metric-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .metric-label {
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono';
+            color: #888;
+            width: 130px;
+        }
+        .metric-bar-bg {
+            flex: 1;
+            height: 4px;
+            background: #1a1a1a;
+        }
+        .metric-bar {
+            height: 100%;
+            width: 0%;
+        }
+        .metric-bar.recall { background: var(--red-alert); width: 94%; }
+        .metric-bar.precision { background: var(--neon-blue); width: 87%; }
+        .metric-number {
+            font-family: 'JetBrains Mono';
+            font-size: 0.7rem;
+            color: var(--scan-green);
+            width: 45px;
+        }
+        
+        .ethics-image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .ethics-image img {
+            max-width: 100%;
+            border: 1px solid #333;
+        }
+        .image-caption {
+            font-size: 0.6rem;
+            color: #555;
+            margin-top: 6px;
+        }
+        
+        .resilience-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .resilience-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .resilience-list li:last-child {
+            border-bottom: none;
+        }
+        .resilience-icon {
+            color: var(--scan-green);
+            font-size: 1rem;
+            min-width: 24px;
+        }
+        
+        .ethics-footer {
+            max-width: 1200px;
+            margin: 60px auto 40px;
+            padding: 40px 5% 20px;
+            border-top: 1px solid #1a1a1a;
+            text-align: center;
+        }
+        .ref-list {
+            text-align: left;
+            font-size: 0.7rem;
+            color: #555;
+            margin-top: 30px;
+        }
+        .ref-list p {
+            margin: 8px 0;
+        }
+        
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feature-card {
+            animation: fadeSlideUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">DEEPFAKE_<span>DOC</span></a>
+    <ul>
+        <li><a href="index.html">Intelligence</a></li>
+        <li><a href="tech.html">Technology</a></li>
+        <li><a href="detection.html">Detection</a></li>
+        <li><a href="ethics.html" class="active">Ethics</a></li>
+    </ul>
+</nav>
+
+<main class="page active">
+    
+    <div class="ethics-hero">
+        <div class="badge">ETHICS DIRECTIVE // LEVEL ALPHA</div>
+        <h1>ETHICS_<span>&</span>_LAW</h1>
+        <div class="lede">SOCIAL GOVERNANCE · ALGORITHMIC ACCOUNTABILITY · DIGITAL RESILIENCE</div>
+    </div>
+
+    <!-- Full Width Intro Card - 4.1 -->
+    <div class="full-width-intro">
+        <div class="intro-card">
+            <div style="font-family: 'Special Elite'; color: var(--red-alert); font-size: 0.7rem; margin-bottom: 10px;">4.1 THE END OF VISUAL AUTHENTICITY</div>
+            <p style="margin: 0 0 15px 0;">In traditional perception, <strong>seeing is believing</strong> is the cornerstone of social trust. However, with the popularization of deep learning technologies (e.g., Generative Adversarial Networks, GANs), digital media has fundamentally shifted from a "recorder" of reality to a manipulable "simulacrum".</p>
+            <p style="margin: 0;"><strong>Anxiety and Uncertainty in General AI</strong><br>Although most current applications are categorized as Artificial Narrow Intelligence (ANI), the hyper-realistic content it generates is sufficient to disrupt human perception. This progress has brought about generalized indeterminacy—the public is not only misled by disinformation but, more gravely, begins to doubt the authenticity of all information.</p>
+        </div>
+    </div>
+
+    <!-- Two Column Magazine Layout -->
+    <div class="magazine-grid">
+        
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+            
+            <!-- Social Engineering and Emotional Weaponization -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">SOCIAL ENGINEERING</span>
+                    <span class="card-icon">THREAT_VECTOR_01</span>
+                </div>
+                <div class="card-body">
+                    <h3>Emotional Weaponization</h3>
+                    <p>AI was originally adopted to boost efficiency (e.g., bank signature verification), but in the deepfake era, its pattern recognition capabilities have been repurposed as weapons for sowing social division and launching reputational attacks.</p>
+                    
+                    <div class="ethics-image">
+                        <img src="https://www.derebus.org.za/wp-content/uploads/2025/04/Van-der-Vyver.jpg" alt="Visual authenticity collapse" onerror="this.src='https://placehold.co/800x400/111/555?text=[IMAGE+UNAVAILABLE]'">
+                        <div class="image-caption">Figure 1: The weaponization of synthetic media</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Evidence: Taylor Swift -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">CASE EVIDENCE</span>
+                    <span class="card-icon">2024_ALPHA</span>
+                </div>
+                <div class="card-body">
+                    <h3>Taylor Swift AI Incident</h3>
+                    <p>The large-scale spread of AI-generated fake images of singer Taylor Swift in early 2024 was not only an infringement on personal reputation but also demonstrated how AI turns "simulated reality" into a targeted weapon against individuals.</p>
+                    <div class="pull-quote">
+                        "When 'reality' becomes synthesizable, society faces an unprecedented collapse of trust."
+                        <div class="author">— Chesney & Citron (2019)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Law and Developer Ethics -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">DEVELOPER ETHICS</span>
+                    <span class="card-icon">CODE_OF_CONDUCT</span>
+                </div>
+                <div class="card-body">
+                    <h3>Value-Embedded Algorithms</h3>
+                    <p>Regulating deepfakes cannot rely solely on post-hoc enforcement; ethical constraints must be built into technology from the development stage.</p>
+                    
+                    <h4>Algorithmic Bias and Data Responsibility</h4>
+                    <p>AI models learn from historical data. If training data contains biases, deepfakes may amplify stereotypes against specific genders or groups. Developers are obligated to embed protective mechanisms during model design (e.g., in GAN adversarial training).</p>
+                    
+                    <h4>Regulatory Shift: From "Rules" to "Probabilities"</h4>
+                    <p>AI-generated content is based on probability distributions. Legal regulation therefore demands greater technical transparency—such as mandating invisible digital watermarks or traceable metadata in all synthetic outputs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
+            
+            <!-- Governance Trade-offs -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">GOVERNANCE METRICS</span>
+                    <span class="card-icon">RECALL_vs_PRECISION</span>
+                </div>
+                <div class="card-body">
+                    <h3>Balancing Precision and Recall</h3>
+                    <p>When combating the spread of deepfakes, evaluating detection technology is not just a mathematical problem — it is an ethical dilemma. We can explain the governance challenge using core machine learning metrics:</p>
+                    
+                    <div class="metrics-panel">
+                        <div class="metric-row">
+                            <span class="metric-label">RECALL (Safety-first)</span>
+                            <div class="metric-bar-bg"><div class="metric-bar recall"></div></div>
+                            <span class="metric-number">94%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">PRECISION (Trust-first)</span>
+                            <div class="metric-bar-bg"><div class="metric-bar precision"></div></div>
+                            <span class="metric-number">87%</span>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Recall-oriented (Safety-first) Strategy:</strong> For content involving severe violations, systems must prioritize high recall: it is better to over-flag (false positives) than to miss any potential forgeries. This approach usually requires heavy manual review to correct algorithmic errors.</p>
+                    
+                    <p><strong>Precision-oriented (Trust-first) Strategy:</strong> Precision is critical for automated labeling on social media. Misclassifying real content as "fake" will destroy media credibility.</p>
+                    
+                    <div class="ethics-image">
+                        <img src="https://media.licdn.com/dms/image/v2/D5612AQGRMtI5bOmUGA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1724293108712?e=2147483647&v=beta&t=2Sfppk0Xn7ZZ0T30YL5wyajkaRIzqdyFOnhWc-BSRsA" alt="Precision vs Recall">
+                        <div class="image-caption">Figure 2: The ethical trade-off between precision and recall</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Analysis: Platform Response -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">CASE ANALYSIS</span>
+                    <span class="card-icon">PLATFORM_RESPONSE</span>
+                </div>
+                <div class="card-body">
+                    <h3>Taylor Swift: Platform Response</h3>
+                    <div class="case-box">
+                        <div class="case-title">RECALL-FIRST STRATEGY</div>
+                        <p style="margin: 0; font-size: 0.85rem;">During the Taylor Swift incident, platforms temporarily blocked keyword searches. This aggressive recall-focused strategy contained the spread quickly but also wrongly removed large amounts of legitimate fan-created content. It shows that in acute ethical crises, technological governance must strike a difficult balance between total removal and accurate identification.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Building Digital Resilience -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-tag">DIGITAL RESILIENCE</span>
+                    <span class="card-icon">CIVIC_DEFENSE</span>
+                </div>
+                <div class="card-body">
+                    <h3>Building Digital Resilience</h3>
+                    <p>Against deepfake threats, democratic societies must learn to <strong>"live with disinformation"</strong> and strengthen societal digital resilience:</p>
+                    
+                    <ul class="resilience-list">
+                        <li><span class="resilience-icon">🔍</span> <strong>Provenance verification:</strong> Encourage the public to check original sources rather than only judging content by appearance.</li>
+                        <li><span class="resilience-icon">⚙️</span> <strong>Technical artifact detection:</strong> Train people to spot AI flaws — e.g., unnatural lighting breaks, periodic frequency-domain patterns (checkerboard artifacts).</li>
+                        <li><span class="resilience-icon">👁️</span> <strong>Practical identification tips:</strong> In the Taylor Swift case, the fakes looked convincing at a glance, but close inspection of facial symmetry and frame-to-frame consistency, combined with human-machine verification (frequency analysis + common sense), provided a reliable defense.</li>
+                        <li><span class="resilience-icon">🧠</span> <strong>Addressing hallucinations:</strong> For large-model outputs, maintain skepticism toward factually consistent-sounding claims that lack real-world evidence.</li>
+                    </ul>
+                    
+                    <div class="pull-quote" style="margin-top: 15px;">
+                        "Being digitally literate means knowing when to trust, when to doubt, and how to verify — not just what to believe."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with References -->
+    <div class="ethics-footer">
+        <div class="ref-list">
+            <p>Chesney, R., & Citron, D. (2019). Deep fakes: A looming challenge for privacy, democracy, and national security. <em>California Law Review</em>, 107(6), 1753–1820.</p>
+            <p>Vaccari, C., & Chadwick, A. (2020). Deepfakes and disinformation: Exploring the impact of synthetic political video on deception, uncertainty, and trust in news. <em>Social Media + Society</em>, 6(1).</p>
+            <p>European Commission. (2024). <em>EU AI Act: Regulatory framework for artificial intelligence</em>.</p>
+            <p>Mirsky, Y., & Lee, W. (2021). The creation and detection of deepfakes: A survey. <em>ACM Computing Surveys</em>, 54(1), 1–41.</p>
+        </div>
+        <div style="margin-top: 40px;">
+            <a href="detection.html"><button class="btn">ENTER FORENSIC LAB →</button></a>
+        </div>
+        <div style="margin-top: 40px; font-size: 0.6rem; color: #222; letter-spacing: 4px;">
+            DEEPCORE ARCHIVE // ETHICS DIRECTIVE v2.4 // APPROVED FOR DISCLOSURE
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    &copy; 2026 DEEPCORE ARCHIVE. TRUTH IS A PRIVILEGE.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
